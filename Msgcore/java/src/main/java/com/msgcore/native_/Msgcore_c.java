@@ -3170,6 +3170,66 @@ public class Msgcore_c extends Msgcore_c$shared {
         }
     }
 
+    private static class msgcore_field_is_sole {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Msgcore_c.C_INT,
+            Msgcore_c.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.find("msgcore_field_is_sole").orElseThrow();
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int msgcore_field_is_sole(MsgFieldHandle hField)
+     * }
+     */
+    public static FunctionDescriptor msgcore_field_is_sole$descriptor() {
+        return msgcore_field_is_sole.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int msgcore_field_is_sole(MsgFieldHandle hField)
+     * }
+     */
+    public static MethodHandle msgcore_field_is_sole$handle() {
+        return msgcore_field_is_sole.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int msgcore_field_is_sole(MsgFieldHandle hField)
+     * }
+     */
+    public static MemorySegment msgcore_field_is_sole$address() {
+        return msgcore_field_is_sole.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int msgcore_field_is_sole(MsgFieldHandle hField)
+     * }
+     */
+    public static int msgcore_field_is_sole(MemorySegment hField) {
+        var mh$ = msgcore_field_is_sole.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("msgcore_field_is_sole", hField);
+            }
+            return (int)mh$.invokeExact(hField);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
     private static class msgcore_list_from_field {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
             Msgcore_c.C_POINTER,
@@ -7268,6 +7328,127 @@ public class Msgcore_c extends Msgcore_c$shared {
                 traceDowncall("msgcore_mgr_p2pos2path", hMgr, pos);
             }
             return (MemorySegment)mh$.invokeExact(hMgr, pos);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class msgcore_field_get_inode {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Msgcore_c.C_LONG_LONG,
+            Msgcore_c.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.find("msgcore_field_get_inode").orElseThrow();
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * unsigned long long msgcore_field_get_inode(MsgFieldHandle hField)
+     * }
+     */
+    public static FunctionDescriptor msgcore_field_get_inode$descriptor() {
+        return msgcore_field_get_inode.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * unsigned long long msgcore_field_get_inode(MsgFieldHandle hField)
+     * }
+     */
+    public static MethodHandle msgcore_field_get_inode$handle() {
+        return msgcore_field_get_inode.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * unsigned long long msgcore_field_get_inode(MsgFieldHandle hField)
+     * }
+     */
+    public static MemorySegment msgcore_field_get_inode$address() {
+        return msgcore_field_get_inode.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * unsigned long long msgcore_field_get_inode(MsgFieldHandle hField)
+     * }
+     */
+    public static long msgcore_field_get_inode(MemorySegment hField) {
+        var mh$ = msgcore_field_get_inode.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("msgcore_field_get_inode", hField);
+            }
+            return (long)mh$.invokeExact(hField);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class msgcore_mgr_inode2field {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Msgcore_c.C_POINTER,
+            Msgcore_c.C_POINTER,
+            Msgcore_c.C_LONG_LONG
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.find("msgcore_mgr_inode2field").orElseThrow();
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * MsgFieldHandle msgcore_mgr_inode2field(MsgMgrHandle hMgr, unsigned long long inode)
+     * }
+     */
+    public static FunctionDescriptor msgcore_mgr_inode2field$descriptor() {
+        return msgcore_mgr_inode2field.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * MsgFieldHandle msgcore_mgr_inode2field(MsgMgrHandle hMgr, unsigned long long inode)
+     * }
+     */
+    public static MethodHandle msgcore_mgr_inode2field$handle() {
+        return msgcore_mgr_inode2field.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * MsgFieldHandle msgcore_mgr_inode2field(MsgMgrHandle hMgr, unsigned long long inode)
+     * }
+     */
+    public static MemorySegment msgcore_mgr_inode2field$address() {
+        return msgcore_mgr_inode2field.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * MsgFieldHandle msgcore_mgr_inode2field(MsgMgrHandle hMgr, unsigned long long inode)
+     * }
+     */
+    public static MemorySegment msgcore_mgr_inode2field(MemorySegment hMgr, long inode) {
+        var mh$ = msgcore_mgr_inode2field.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("msgcore_mgr_inode2field", hMgr, inode);
+            }
+            return (MemorySegment)mh$.invokeExact(hMgr, inode);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {

@@ -9,7 +9,7 @@ Two independent binding projects live here, one per native library:
 | Project | Binds | Java package | Status |
 |---|---|---|---|
 | [`Targetcore/`](Targetcore/README.md) | `Targetcore.dll` — P2P messaging: addresses, messages, connections, hubs, authentication | `com.targetcore` | 101/101 entry points bound; 6/6 tests |
-| [`Msgcore/`](Msgcore/Readme.md) | `Msgcore.dll` — the persistent message store: fields, lists, vectors, attributes, cursors | `com.msgcore` | 282/282 entry points bound, 119 with friendly wrappers; 4/4 tests |
+| [`Msgcore/`](Msgcore/Readme.md) | `Msgcore.dll` — the persistent message store: fields, lists, vectors, attributes, cursors | `com.msgcore` | 285/285 entry points bound, 119 with friendly wrappers; 4/4 tests |
 
 They share no code. Each has its own `pom.xml`, its own `run_all.ps1`, and its own
 README with the full build, regeneration and API story — start there. What follows is

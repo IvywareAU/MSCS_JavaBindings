@@ -73,9 +73,9 @@ jextract ^
   Msgcore_c.h
 ```
 
-The filter should come out at **318 lines: 282 `--include-function`, 23
-`--include-constant` and 13 `--include-typedef`.** If the function count is not
-282, the header and this document have diverged — run `AbiCoverage`, which exists
+The filter should come out at **321 lines: 285 `--include-function`, 23
+`--include-constant` and 13 `--include-typedef`** (as of Msgcore 4.0.0). If the
+function count is not 285, the header and this document have diverged — run `AbiCoverage`, which exists
 to tell you exactly which names are missing.
 
 Six files are written: `Msgcore_c.java`, `Msgcore_c$shared.java`, and one

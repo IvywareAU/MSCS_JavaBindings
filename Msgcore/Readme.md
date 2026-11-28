@@ -172,11 +172,11 @@ the string. Both trees use `JAVA_SHORT_UNALIGNED` now.
 
 ## Coverage, stated plainly
 
-- **Generated layer: 282 of 282.** `AbiCoverage` fails if that stops being true.
-- **Friendly wrappers: 119 of 282.** The 163 with no hand-written wrapper are
+- **Generated layer: 285 of 285.** `AbiCoverage` fails if that stops being true.
+- **Friendly wrappers: 119 of 285.** The 166 with no hand-written wrapper are
   reachable through `com.msgcore.native_.Msgcore_c` — they are bound, just not
-  dressed. By family: `field` 43, `list` 20, `mgr` 18, `vect` 18, `stck` 17,
-  `recurs` 16, `attr` 14, `desc` 11, and 58 of the 163 are `_u8` twins of methods
+  dressed. By family: `field` 45, `list` 20, `mgr` 19, `vect` 18, `stck` 17,
+  `recurs` 16, `attr` 14, `desc` 11, and 58 of the 166 are `_u8` twins of methods
   whose wide form *is* wrapped.
 
 ---
