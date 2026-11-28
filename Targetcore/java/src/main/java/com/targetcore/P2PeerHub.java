@@ -339,6 +339,69 @@ public final class P2PeerHub implements AutoCloseable {
         return Targetcore_c.p2peerhub_is_seal_required(handle) != 0;
     }
 
+    /** Which sealed body a hub writes. Numbers are the flat C ABI's. */
+    public enum SealMode {
+        /** A fresh ephemeral key per message (sealed-body v2). The default. */
+        PER_MESSAGE(0),
+        /** One ephemeral key per context of messages (v3). Targetcore 3.12.0+. */
+        CONTEXT(1);
+
+        final int code;
+        SealMode(int code) { this.code = code; }
+
+        static SealMode of(int code) { return code == 1 ? CONTEXT : PER_MESSAGE; }
+    }
+
+    /**
+     * Chooses which sealed body this hub writes (Targetcore 3.12.0+).
+     *
+     * <p>{@link SealMode#PER_MESSAGE} is the default and writes exactly what
+     * every earlier release wrote. {@link SealMode#CONTEXT} keeps one ephemeral
+     * key for up to {@code maxMsgs} messages or {@code maxSecs} seconds,
+     * whichever ends first, so the key agreement is paid once per reader per
+     * context rather than once per message. {@code 0} for either bound means its
+     * default (4096 messages, 300 seconds).
+     *
+     * <p><b>What CONTEXT gives up</b> is forward secrecy at the sender: a capture
+     * of this process's memory reads that context's messages. <b>And it is an
+     * assertion nothing checks</b>: every hub this one seals to must run
+     * Targetcore 3.12.0 or later. An older reader refuses the body; nothing is
+     * ever sent in clear.
+     */
+    public void sealModeOutbound(SealMode mode, int maxMsgs, int maxSecs) {
+        checkOpen();
+        Targetcore_c.p2peerhub_seal_mode_outbound(handle, mode.code,
+                Math.max(0, maxMsgs), Math.max(0, maxSecs));
+    }
+
+    /** {@link #sealModeOutbound(SealMode, int, int)} with the default bounds. */
+    public void sealModeOutbound(SealMode mode) {
+        sealModeOutbound(mode, 0, 0);
+    }
+
+    /** Which sealed body this hub writes now. */
+    public SealMode getSealModeOutbound() {
+        checkOpen();
+        return SealMode.of(Targetcore_c.p2peerhub_get_seal_mode_outbound(handle));
+    }
+
+    /**
+     * Whether this hub opens context-mode (v3) bodies. On by default, so a
+     * sender that opted in needs nothing from its readers but their build.
+     * {@code false} refuses every v3 body, for a hub that wants per-message
+     * forward secrecy on everything it receives; v2 is opened either way.
+     */
+    public void sealModeAccept(boolean acceptContext) {
+        checkOpen();
+        Targetcore_c.p2peerhub_seal_mode_accept(handle, acceptContext ? 1 : 0);
+    }
+
+    /** Does this hub open context-mode (v3) bodies? */
+    public boolean isSealContextAccepted() {
+        checkOpen();
+        return Targetcore_c.p2peerhub_is_seal_context_accepted(handle) != 0;
+    }
+
     /**
      * Names a hub that may <b>also</b> read what this hub seals — the answer
      * to "an intermediate hub has to see the body".

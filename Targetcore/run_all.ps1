@@ -149,7 +149,8 @@ $tests = @(
     'com.targetcore.SmokeTestGuard',
     'com.targetcore.SmokeTestAuth',
     'com.targetcore.SmokeTestSink',
-    'com.targetcore.SmokeTestIpv6'
+    'com.targetcore.SmokeTestIpv6',
+    'com.targetcore.SmokeTestSealMode'
 )
 
 $logs = Join-Path $root 'logs'

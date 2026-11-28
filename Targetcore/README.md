@@ -214,14 +214,16 @@ jextract ^
   Targetcore_c.h
 ```
 
-The filter should come out at **109 lines: 103 `--include-function` and 6
-`--include-typedef`.** If the function count is not 103, the header and this
+The filter should come out at **113 lines: 107 `--include-function` and 6
+`--include-typedef`.** If the function count is not 107, the header and this
 document have diverged — check the manifest. It was 83 until 2026-08-21, when
 the revocation and sealing defaults added ten entry points (Targetcore
 ProductionPlan.md Stage 3 steps 19 and 20), and 93 until 2026-09-08, when the
 rename brought `targetcore_startup` / `_cleanup` and eight trust and link-policy
-entry points, and 101 until 2026-10-05, when `p2peerconwsa_set_family` /
-`_get_family` exposed IPv6.
+entry points, 101 until 2026-10-05, when `p2peerconwsa_set_family` /
+`_get_family` exposed IPv6, and 103 until Targetcore 3.12.0, when the four
+`p2peerhub_seal_mode_*` entry points added the context seal mode
+(p2p_performance T1d).
 
 That writes four files into `...\native_\`:
 

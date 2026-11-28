@@ -4688,6 +4688,248 @@ public class Targetcore_c extends Targetcore_c$shared {
         }
     }
 
+    private static class p2peerhub_seal_mode_outbound {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+            Targetcore_c.C_POINTER,
+            Targetcore_c.C_INT,
+            Targetcore_c.C_INT,
+            Targetcore_c.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("p2peerhub_seal_mode_outbound");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * void p2peerhub_seal_mode_outbound(P2PeerHubHandle h, int mode, unsigned int maxMsgs, unsigned int maxSecs)
+     * }
+     */
+    public static FunctionDescriptor p2peerhub_seal_mode_outbound$descriptor() {
+        return p2peerhub_seal_mode_outbound.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * void p2peerhub_seal_mode_outbound(P2PeerHubHandle h, int mode, unsigned int maxMsgs, unsigned int maxSecs)
+     * }
+     */
+    public static MethodHandle p2peerhub_seal_mode_outbound$handle() {
+        return p2peerhub_seal_mode_outbound.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * void p2peerhub_seal_mode_outbound(P2PeerHubHandle h, int mode, unsigned int maxMsgs, unsigned int maxSecs)
+     * }
+     */
+    public static MemorySegment p2peerhub_seal_mode_outbound$address() {
+        return p2peerhub_seal_mode_outbound.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * void p2peerhub_seal_mode_outbound(P2PeerHubHandle h, int mode, unsigned int maxMsgs, unsigned int maxSecs)
+     * }
+     */
+    public static void p2peerhub_seal_mode_outbound(MemorySegment h, int mode, int maxMsgs, int maxSecs) {
+        var mh$ = p2peerhub_seal_mode_outbound.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("p2peerhub_seal_mode_outbound", h, mode, maxMsgs, maxSecs);
+            }
+            mh$.invokeExact(h, mode, maxMsgs, maxSecs);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class p2peerhub_get_seal_mode_outbound {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Targetcore_c.C_INT,
+            Targetcore_c.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("p2peerhub_get_seal_mode_outbound");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int p2peerhub_get_seal_mode_outbound(P2PeerHubHandle h)
+     * }
+     */
+    public static FunctionDescriptor p2peerhub_get_seal_mode_outbound$descriptor() {
+        return p2peerhub_get_seal_mode_outbound.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int p2peerhub_get_seal_mode_outbound(P2PeerHubHandle h)
+     * }
+     */
+    public static MethodHandle p2peerhub_get_seal_mode_outbound$handle() {
+        return p2peerhub_get_seal_mode_outbound.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int p2peerhub_get_seal_mode_outbound(P2PeerHubHandle h)
+     * }
+     */
+    public static MemorySegment p2peerhub_get_seal_mode_outbound$address() {
+        return p2peerhub_get_seal_mode_outbound.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int p2peerhub_get_seal_mode_outbound(P2PeerHubHandle h)
+     * }
+     */
+    public static int p2peerhub_get_seal_mode_outbound(MemorySegment h) {
+        var mh$ = p2peerhub_get_seal_mode_outbound.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("p2peerhub_get_seal_mode_outbound", h);
+            }
+            return (int)mh$.invokeExact(h);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class p2peerhub_seal_mode_accept {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+            Targetcore_c.C_POINTER,
+            Targetcore_c.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("p2peerhub_seal_mode_accept");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * void p2peerhub_seal_mode_accept(P2PeerHubHandle h, int accept)
+     * }
+     */
+    public static FunctionDescriptor p2peerhub_seal_mode_accept$descriptor() {
+        return p2peerhub_seal_mode_accept.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * void p2peerhub_seal_mode_accept(P2PeerHubHandle h, int accept)
+     * }
+     */
+    public static MethodHandle p2peerhub_seal_mode_accept$handle() {
+        return p2peerhub_seal_mode_accept.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * void p2peerhub_seal_mode_accept(P2PeerHubHandle h, int accept)
+     * }
+     */
+    public static MemorySegment p2peerhub_seal_mode_accept$address() {
+        return p2peerhub_seal_mode_accept.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * void p2peerhub_seal_mode_accept(P2PeerHubHandle h, int accept)
+     * }
+     */
+    public static void p2peerhub_seal_mode_accept(MemorySegment h, int accept) {
+        var mh$ = p2peerhub_seal_mode_accept.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("p2peerhub_seal_mode_accept", h, accept);
+            }
+            mh$.invokeExact(h, accept);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class p2peerhub_is_seal_context_accepted {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Targetcore_c.C_INT,
+            Targetcore_c.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("p2peerhub_is_seal_context_accepted");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int p2peerhub_is_seal_context_accepted(P2PeerHubHandle h)
+     * }
+     */
+    public static FunctionDescriptor p2peerhub_is_seal_context_accepted$descriptor() {
+        return p2peerhub_is_seal_context_accepted.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int p2peerhub_is_seal_context_accepted(P2PeerHubHandle h)
+     * }
+     */
+    public static MethodHandle p2peerhub_is_seal_context_accepted$handle() {
+        return p2peerhub_is_seal_context_accepted.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int p2peerhub_is_seal_context_accepted(P2PeerHubHandle h)
+     * }
+     */
+    public static MemorySegment p2peerhub_is_seal_context_accepted$address() {
+        return p2peerhub_is_seal_context_accepted.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int p2peerhub_is_seal_context_accepted(P2PeerHubHandle h)
+     * }
+     */
+    public static int p2peerhub_is_seal_context_accepted(MemorySegment h) {
+        var mh$ = p2peerhub_is_seal_context_accepted.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("p2peerhub_is_seal_context_accepted", h);
+            }
+            return (int)mh$.invokeExact(h);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
     private static class p2peerhub_set_agreement_key {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
             Targetcore_c.C_INT,
